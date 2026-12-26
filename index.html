@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Campaña Anti H: una iniciativa para debatir sobre las haches mudas en español. Deja tu opinión.">
+  <meta name="theme-color" content="#111111">
+  <title>CAMPAÑA ANTI H — Campaña para eliminar las h mudas</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Campaña Anti H, inicio">
+      <span class="brand-mark" aria-hidden="true">H̸</span>
+      <span>CAMPAÑA <b>ANTI H</b><small>Campaña para eliminar las h mudas</small></span>
+    </a>
+    <div class="header-right">
+      <nav aria-label="Navegación principal">
+        <a href="#motivos">La idea</a>
+        <a href="#participa">Participa</a>
+        <a href="#mensajes">Mensajes</a>
+      </nav>
+      <div class="counter" aria-live="polite">
+        <strong id="total-count">—</strong>
+        <span>MENSAJES</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <p class="eyebrow">UNA PROPUESTA PARA DEBATIR</p>
+        <h1>CAMPAÑA<br><span>ANTI H</span></h1>
+        <p class="hero-subtitle">Campaña para eliminar las h mudas</p>
+        <p class="hero-text">¿Tiene sentido escribir una letra que no pronunciamos? Comparte tu opinión y participa en este debate sobre la ortografía.</p>
+        <a class="button button-red" href="#participa">DEJA TU MENSAJE <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-poster" aria-label="Cartel de la campaña">
+        <div class="poster-top">¡MENOS H MUDAS!</div>
+        <div class="poster-h">H̸</div>
+        <div class="poster-bottom">MÁS CLARIDAD</div>
+        <div class="poster-note">TU OPINIÓN<br>CUENTA</div>
+      </div>
+    </section>
+
+    <section class="intro" id="motivos">
+      <p class="section-kicker">¿DE QUÉ VA ESTA CAMPAÑA?</p>
+      <h2>Una letra. Un debate.<br><span>Muchas opiniones.</span></h2>
+      <p>Esta campaña propone debatir sobre la posible eliminación de las haches mudas que consideramos innecesarias. No es una norma oficial: es una iniciativa ciudadana para expresar ideas y abrir una conversación sobre la escritura del español.</p>
+    </section>
+
+    <section class="participation" id="participa">
+      <div class="section-heading">
+        <p class="section-kicker">HAZ QUE TU VOZ SE LEA</p>
+        <h2>¡TU OPINIÓN CUENTA!</h2>
+        <p>Cada mensaje suma un punto a la campaña. Explica por qué apoyas la propuesta o qué cambiarías.</p>
+      </div>
+      <form id="message-form" class="message-form">
+        <label for="message">¿Por qué no te gustan las h mudas?</label>
+        <textarea id="message" name="message" maxlength="500" minlength="5" required placeholder="Escribe tu opinión (entre 5 y 500 caracteres)..."></textarea>
+        <div class="form-bottom">
+          <span id="char-count">0/500</span>
+          <button class="button button-red" type="submit" id="submit-button">ENVIAR MENSAJE ↗</button>
+        </div>
+        <p class="privacy-note">No escribas tu nombre completo, dirección, teléfono, centro educativo ni otros datos personales. Los mensajes se revisan antes de publicarse.</p>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="wall" id="mensajes">
+      <div class="wall-heading">
+        <div>
+          <p class="section-kicker">EL MURO DE LA CAMPAÑA</p>
+          <h2>Lo que opina la gente</h2>
+        </div>
+        <span class="wall-count"><b id="approved-count">—</b> publicados</span>
+      </div>
+      <div id="message-list" class="message-list">
+        <p class="empty-state">Cargando mensajes...</p>
+      </div>
+      <p class="wall-footnote">Solo se muestran mensajes aprobados. El contador de la cabecera refleja los mensajes publicados.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand">CAMPAÑA <b>ANTI H</b></div>
+    <p>¡Cada opinión cuenta!</p>
+    <small>Iniciativa de debate sobre la ortografía del español. No representa una modificación oficial de las normas lingüísticas.</small>
+  </footer>
+</body>
+</html>

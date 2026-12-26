@@ -1,0 +1,65 @@
+CAMPAÑA ANTI H — ARCHIVOS DE LA WEB
+==================================
+
+ARCHIVOS
+--------
+index.html          Página principal.
+styles.css          Diseño adaptable a móvil y ordenador.
+app.js              Formulario, contador y muro público.
+config.js           Aquí se pegan la URL y la clave pública de Supabase.
+supabase_setup.sql  Crea la base de datos y las reglas de seguridad.
+favicon.svg         Icono de la pestaña del navegador.
+
+PUBLICAR LA WEB CON GITHUB PAGES
+--------------------------------
+1. Crea una cuenta en https://github.com/ (si no tienes una).
+2. Crea un repositorio nuevo llamado campana-anti-h.
+3. Sube TODOS los archivos de esta carpeta a la raíz del repositorio.
+4. En el repositorio, abre Settings > Pages.
+5. En "Build and deployment", elige "Deploy from a branch".
+6. Selecciona la rama "main" y la carpeta "/ (root)", y guarda.
+7. Espera a que GitHub Pages publique la web. La dirección tendrá este formato:
+   https://TU-USUARIO.github.io/campana-anti-h/
+
+CONECTAR LOS MENSAJES Y EL CONTADOR GLOBAL CON SUPABASE
+-------------------------------------------------------
+La web necesita una base de datos para compartir mensajes y contador entre
+todos los visitantes. GitHub Pages por sí solo no guarda mensajes globales.
+
+1. Entra en https://supabase.com/ y crea un proyecto.
+2. En Supabase, abre SQL Editor > New query.
+3. Abre supabase_setup.sql, copia todo su contenido y ejecútalo.
+4. En Supabase, abre Project Settings > API (o Connect).
+5. Copia la Project URL y la clave pública "publishable" (o la clave anon
+   heredada si tu proyecto la muestra).
+6. Abre config.js y sustituye:
+   PEGA_AQUI_TU_PROJECT_URL
+   PEGA_AQUI_TU_PUBLISHABLE_O_ANON_KEY
+   por los valores de tu proyecto.
+7. Guarda config.js y vuelve a subirlo a GitHub.
+
+NO uses la clave "service_role" o "secret". La clave pública está pensada
+para estar en la web; las políticas SQL limitan lo que pueden hacer los visitantes.
+
+REVISAR MENSAJES
+----------------
+Los mensajes nuevos se guardan como "pending" (pendientes).
+Para publicar uno:
+1. En Supabase, abre Table Editor > messages.
+2. Busca el mensaje.
+3. Cambia status de "pending" a "approved".
+4. Solo entonces aparecerá en el muro y en el contador público.
+
+NOTAS IMPORTANTES
+-----------------
+- El contador cuenta los mensajes aprobados que aparecen en el muro.
+- La primera versión no incluye protección avanzada contra envíos automáticos.
+  Antes de difundir la web ampliamente, conviene añadir límites de envío
+  (rate limiting) o CAPTCHA y revisar la moderación.
+- No pidas ni publiques nombres completos, teléfonos, direcciones, centros
+  educativos ni otros datos personales.
+- No hay que comprar un dominio para probar la web: GitHub Pages ofrece
+  una dirección gratuita.
+- Google no garantiza que una página aparezca inmediatamente en sus resultados.
+  Cuando esté publicada, puedes añadirla a Google Search Console:
+  https://search.google.com/search-console/
